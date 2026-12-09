@@ -1,0 +1,3 @@
+- insert:
+    - id: fixture-provider
+      name: './offline-provider.ts'

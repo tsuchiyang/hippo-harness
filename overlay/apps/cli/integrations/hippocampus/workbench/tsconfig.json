@@ -1,0 +1,6 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {"paths": {"@deepseek-ai/dsh/profile-boot": ["../../../src/profile-boot.ts"]}},
+  "include": ["*.ts"],
+  "exclude": ["*.test.ts"]
+}

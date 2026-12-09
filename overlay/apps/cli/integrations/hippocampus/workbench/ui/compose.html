@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+    <title>Hippo</title>
+    <link rel="stylesheet" href="./compose.css">
+    <link rel="stylesheet" href="./workspace.css">
+    <link rel="stylesheet" href="./desktop.css">
+    <link rel="stylesheet" href="./team-room.css">
+    <link rel="stylesheet" href="./shells.css">
+    <script type="module" src="./compose.js"></script>
+  </head>
+  <body>
+    <div class="window-caption" aria-hidden="true"></div>
+    <main id="workspace-entry" aria-labelledby="workspace-entry-title">
+      <img src="./hippo-mark.svg" alt="" width="44" height="44">
+      <h1 id="workspace-entry-title">从桌面打开 Hippo</h1>
+      <p>双击 Windows 桌面上的 <strong>Hippo Desktop 1.2</strong> 快捷方式，或打开发行目录中的 <strong>Hippo.exe</strong>。</p>
+    </main>
+    <svg class="visually-hidden" width="0" height="0" aria-hidden="true">
+      <symbol id="workspace-session" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+      <symbol id="workspace-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+      <symbol id="workspace-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zm8 0v5h4M9 12h6m-6 4h6"/></symbol>
+      <symbol id="workspace-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="workspace-inspect" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></symbol>
+      <symbol id="workspace-users" viewBox="0 0 24 24"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></symbol>
+      <symbol id="workspace-paperclip" viewBox="0 0 24 24"><path d="M19 11.5 11 19.4a4.25 4.25 0 0 1-6-6L14 4.5a2.75 2.75 0 0 1 4 4l-8.6 8.6a1.15 1.15 0 1 1-1.6-1.6l7.7-7.7"/></symbol>
+      <symbol id="workspace-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+      <symbol id="workspace-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+      <symbol id="workspace-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+      <symbol id="workspace-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 2.6 7.9 7 10 4.4-2.1 7-5.5 7-10V6zM9 12l2 2 4-4"/></symbol>
+      <symbol id="workspace-goal" viewBox="0 0 24 24"><circle cx="11" cy="13" r="8"/><path d="M14 9a5 5 0 1 0 2 4m-5 0 8-8m-3 0h3v3"/></symbol>
+      <symbol id="workspace-plan" viewBox="0 0 24 24"><path d="M7 4h10a2 2 0 0 1 2 2v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a2 2 0 0 1 2-2zm2 5h6m-6 4h6m-6 4h4"/></symbol>
+      <symbol id="workspace-window" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M4 8.5h16m-13 5 2 2.5 3-3 4 4"/></symbol>
+      <symbol id="workspace-sketch" viewBox="0 0 24 24"><path d="M4 20l4.5-1L20 7.5 16.5 4 5 15.5zM14 6.5l3.5 3.5"/></symbol>
+      <symbol id="workspace-expand" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></symbol>
+      <symbol id="workspace-collapse" viewBox="0 0 24 24"><path d="M20 4l-6 6m0-6v6h6M4 20l6-6m0 6v-6H4"/></symbol>
+      <symbol id="workspace-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.25"/><path d="M5.5 20v-1.5a6.5 6.5 0 0 1 13 0V20"/></symbol>
+      <symbol id="workspace-skills" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+      <symbol id="workspace-reply-copy" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></symbol>
+      <symbol id="workspace-reply-thumb" viewBox="0 0 24 24"><path d="M7.5 10H4v10h3.5zm0 .6L12 4h1a2 2 0 0 1 2 2l-1 4h4a2 2 0 0 1 2 2.5l-1.5 6a2 2 0 0 1-2 1.5h-9"/></symbol>
+      <symbol id="workspace-reply-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.45" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.45" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.45" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="workspace-reply-fork" viewBox="0 0 24 24"><path d="M3 12h6a5 5 0 0 0 3.6-1.5l4-4m-7.6 5.5a5 5 0 0 1 3.6 1.5l4 4"/><circle cx="18.5" cy="5" r="2.35"/><circle cx="18.5" cy="19" r="2.35"/></symbol>
+      <symbol id="workspace-reply-hook" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="2.5"/><path d="M12 8v12m0 0a7 7 0 0 1-7-7m7 7a7 7 0 0 0 7-7M3 15l2-2 2 2m10 0 2-2 2 2"/></symbol>
+      <symbol id="workspace-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+      <symbol id="workspace-sliders" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></symbol>
+      <symbol id="workspace-columns" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></symbol>
+      <symbol id="workspace-list" viewBox="0 0 24 24"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></symbol>
+      <symbol id="workspace-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+      <symbol id="workspace-theme" viewBox="0 0 24 24"><path d="M12 8a2.83 2.83 0 0 0 4 4 4 4 0 1 1-4-4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.9 4.9 1.4 1.4"/><path d="m17.7 17.7 1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.3 17.7-1.4 1.4"/><path d="m19.1 4.9-1.4 1.4"/></symbol>
+      <symbol id="workspace-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></symbol>
+      <symbol id="workspace-panel-bottom" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 15h18"/></symbol>
+      <symbol id="workspace-terminal" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></symbol>
+      <symbol id="workspace-layout" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></symbol>
+      <symbol id="workspace-artifact" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8"/><path d="M8 17h5"/></symbol>
+    </svg>
+    <a id="skip-prompt" class="skip" href="#prompt" hidden>跳到输入框</a>
+    <div id="workbench" class="edition" hidden>
+      <div id="pro-command-bar" role="toolbar" aria-label="Pro 工作台命令栏">
+        <div class="pro-brand-lockup">
+          <button id="pro-brand-mode-trigger" class="brand-mode-trigger is-pro-trigger" type="button" aria-haspopup="menu" aria-controls="brand-mode-menu" aria-expanded="false" title="切换 Hippo Auto / Hippo Pro" disabled>
+            <img src="./hippo-mark.svg" alt="" width="19" height="19">
+            <strong class="brand-mode-name">Hippo</strong>
+            <span class="brand-mode-tag" data-mode="pro">Pro</span>
+            <span class="brand-mode-caret" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="pro-menu-strip" role="group" aria-label="快捷菜单">
+          <button id="pro-cmd-new" class="pro-menu-btn" type="button" title="新建任务 (Ctrl+N)"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-plus"/></svg><span>新建</span></button>
+          <button id="pro-cmd-workspaces" class="pro-menu-btn" type="button" title="工作区总览"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-folder"/></svg><span>工作区</span></button>
+          <button id="pro-cmd-a2a" class="pro-menu-btn" type="button" title="A2A 多 Agent 协作"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-columns"/></svg><span>A2A</span></button>
+          <button id="pro-cmd-memory" class="pro-menu-btn" type="button" title="海马体记忆与经验"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-box"/></svg><span class="pro-menu-ext">海马体</span></button>
+          <button id="pro-cmd-artifacts" class="pro-menu-btn" type="button" title="成果中心"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-artifact"/></svg><span class="pro-menu-ext">成果</span></button>
+          <button id="pro-cmd-palette" class="pro-menu-btn" type="button" title="命令面板 (Ctrl+K)"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-search"/></svg><span class="pro-menu-ext">命令</span></button>
+        </div>
+        <span class="pro-command-spacer" aria-hidden="true"></span>
+        <div class="pro-preset-wrap" role="group" aria-label="工作区布局预设">
+          <span class="pro-preset-label" aria-hidden="true">布局</span>
+          <div id="pro-preset-strip" class="pro-preset-segmented"></div>
+          <button id="pro-layouts-manage" class="pro-preset-manage" type="button" title="保存或管理命名布局">管理…</button>
+        </div>
+        <div class="pro-dock-toggles" role="group" aria-label="面板停靠切换">
+          <button id="pro-toggle-sidebar" class="pro-icon-toggle" type="button" aria-pressed="true" aria-label="切换左侧导航面板" title="切换左侧导航面板"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-panel-left"/></svg></button>
+          <button id="pro-toggle-bottom" class="pro-icon-toggle" type="button" aria-pressed="false" aria-label="切换底部停靠面板" title="切换底部停靠面板（时间线/终端/资源）"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-panel-bottom"/></svg></button>
+        </div>
+      </div>
+      <nav id="pro-activity-rail" aria-label="工作台工具栏">
+        <button id="rail-explorer" class="pro-rail-btn" type="button" aria-pressed="true" aria-label="会话与项目资源" title="会话与项目资源"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-session"/></svg></button>
+        <button id="rail-workspaces" class="pro-rail-btn" type="button" aria-label="工作区总览" title="工作区总览"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-folder"/></svg></button>
+        <button id="rail-a2a" class="pro-rail-btn" type="button" aria-pressed="false" aria-label="A2A 协作" title="A2A 协作"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-columns"/></svg></button>
+        <button id="rail-memory" class="pro-rail-btn" type="button" aria-label="海马体记忆" title="海马体记忆与经验"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-box"/></svg></button>
+        <button id="rail-artifacts" class="pro-rail-btn" type="button" aria-label="成果中心" title="成果中心"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-artifact"/></svg></button>
+        <button id="rail-attention" class="pro-rail-btn" type="button" aria-label="待处理事项" title="待处理事项"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-check"/></svg><span id="rail-attention-badge" class="pro-rail-badge" hidden></span></button>
+        <span class="pro-rail-spacer" aria-hidden="true"></span>
+        <button id="rail-capabilities" class="pro-rail-btn" type="button" aria-label="能力与扩展" title="能力与扩展"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-skills"/></svg></button>
+        <button id="rail-settings" class="pro-rail-btn" type="button" aria-label="设置 (Ctrl+,)" title="设置 (Ctrl+,)"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-sliders"/></svg></button>
+      </nav>
+      <aside class="archive" aria-label="侧边栏">
+        <div class="brand">
+          <button id="brand-mode-trigger" class="brand-mode-trigger" type="button" aria-haspopup="menu" aria-controls="brand-mode-menu" aria-expanded="false" title="切换 Hippo Auto / Hippo Pro" disabled>
+            <img class="product-mark" src="./hippo-mark.svg" alt="" width="28" height="28">
+            <span class="brand-mode-title">
+              <strong class="brand-mode-name">Hippo</strong>
+              <span class="brand-mode-tag" data-mode="auto">Auto</span>
+            </span>
+            <span class="brand-mode-caret" aria-hidden="true"></span>
+          </button>
+          <button type="button" id="version-badge" title="关于 Hippo">1.2</button>
+        </div>
+        <section id="workspace-context" class="workspace-nav" aria-label="项目设置" hidden>
+          <label id="task-strategy-label" data-professional-only hidden>新任务写入策略<select id="task-strategy"><option value="draft">快照草稿</option><option value="worktree">Git 工作树</option><option value="shared">共享目录</option></select></label>
+          <details id="workspace-roster" hidden open><summary>成员</summary><ul id="workspace-members"></ul><button type="button" id="workspace-add-peer" disabled>＋ 添加成员</button></details>
+        </section>
+        <button id="new-thread" type="button" class="nav-row" disabled aria-keyshortcuts="Control+N"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-plus"/></svg><span id="new-thread-label">新建任务</span><kbd>Ctrl N</kbd></button>
+        <button id="nav-search" class="nav-row" type="button" aria-keyshortcuts="Control+K"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-search"/></svg>搜索与命令<kbd>Ctrl K</kbd></button>
+        <button id="nav-workspaces" class="nav-row" type="button"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-folder"/></svg>工作区</button>
+        <button id="nav-attention" class="nav-row" type="button" aria-haspopup="dialog"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-check"/></svg>待处理事项 <small id="attention-count" hidden></small></button>
+        <button id="peers-view" disabled class="nav-row" type="button" aria-expanded="false" aria-controls="peer-space"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-columns"/></svg>A2A协作</button>
+        <button id="nav-memory" class="nav-row" type="button"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-box"/></svg>海马体</button>
+        <section id="project-directory" class="project-directory" aria-labelledby="project-heading" hidden>
+          <h2 id="project-heading" class="archive-head">项目</h2>
+          <ul id="projects" class="history"></ul>
+        </section>
+        <h2 class="archive-head"><button id="history-toggle" type="button" aria-expanded="true" aria-controls="history-body">会话 <span class="chevron" aria-hidden="true"></span></button></h2>
+        <div id="history-body"><p class="history-empty" id="history-empty">正在读取记录…</p><ul id="history" class="history"></ul></div>
+        <div class="side-bottom">
+          <button id="capabilities" data-settings="skills" class="nav-row" type="button"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-skills"/></svg>能力</button>
+          <button id="settings" data-settings="general" class="nav-row" type="button"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-sliders"/></svg>设置<kbd>Ctrl ,</kbd></button>
+          <a id="advanced" href="/advanced" class="nav-row"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-list"/></svg>已登记任务</a>
+        </div>
+      </aside>
+      <header class="masthead">
+        <button type="button" id="team-open" hidden>任务协作</button>
+        <details id="workspace-overview" hidden>
+          <summary>协作概览</summary>
+          <section aria-label="工作区协作概览">
+            <h3>成员与任务</h3><ul id="workspace-running"></ul>
+            <h3>任务</h3><ul id="workspace-tasks"></ul>
+            <h3>会话</h3><ul id="workspace-sessions"></ul>
+            <h3>最近通信</h3><ul id="workspace-mail"></ul>
+            <h3>任务分工</h3><ul id="workspace-children"></ul>
+          </section>
+        </details>
+        <button id="sidebar-toggle" type="button" aria-label="切换侧边栏" title="切换侧边栏"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-panel-left"/></svg></button>
+        <button id="masthead-brand-mode-trigger" class="brand-mode-trigger is-compact-trigger" type="button" aria-haspopup="menu" aria-controls="brand-mode-menu" aria-expanded="false" title="切换 Hippo Auto / Hippo Pro" disabled>
+          <img src="./hippo-mark.svg" alt="" width="18" height="18">
+          <strong class="brand-mode-name">Hippo</strong>
+          <span class="brand-mode-tag" data-mode="auto">Auto</span>
+          <span class="brand-mode-caret" aria-hidden="true"></span>
+        </button>
+        <div class="workspace-location">
+          <span id="context-project" class="context-project" hidden><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-folder"/></svg><span id="context-project-name"></span><span class="context-divider" aria-hidden="true"></span></span>
+          <span id="context-label">新对话</span>
+          <span id="context-status" class="context-status" role="status" hidden><svg class="glyph status-check" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-check"/></svg><span id="context-state"></span></span>
+        </div>
+        <div id="surface-switch" role="group" aria-label="工作模式">
+          <button id="surface-agent" aria-pressed="true" type="button">Agent</button>
+          <button id="surface-chat" aria-pressed="false" type="button">Chat</button>
+        </div>
+        <nav class="utilities" aria-label="对话选项">
+          <button type="button" class="glass-surface" id="inspect-view" aria-expanded="false" aria-controls="inspector"><span class="glass-optic" data-surface="control" aria-hidden="true"></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-inspect"/></svg><span>检查器</span></button>
+          <button type="button" class="glass-surface" id="team-view" aria-controls="team-panel" aria-expanded="false"><span class="glass-optic" data-surface="control" aria-hidden="true"></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-users"/></svg><span>任务协作</span></button>
+          <button type="button" id="theme-toggle" class="theme" aria-label="切换明暗主题" title="切换明暗主题"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-theme"/></svg></button>
+        </nav>
+        <div id="peer-header" hidden>
+          <div class="peer-workspace-bar">
+            <h1 id="peers-title">A2A协作</h1>
+            <div class="peer-workspace-actions">
+              <label for="peer-workspace-select">项目工作区</label>
+              <select id="peer-workspace-select" aria-label="当前项目工作区" disabled><option>正在读取…</option></select>
+              <button id="peer-workspace-add" type="button" class="peer-control">＋ 新建</button>
+              <button id="peer-workspace-manage" type="button" class="peer-control" hidden>管理</button>
+              <small id="peer-workspace-state" role="status" hidden></small>
+            </div>
+            <div class="peer-workspace-end">
+              <button id="peer-workspace-board" class="peer-control" type="button">工作区总览</button>
+              <div id="peer-workspace-tools"></div>
+              <button id="peer-back" class="peer-control" type="button" aria-label="返回对话" title="返回对话"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-back"/></svg><span>返回对话</span></button>
+            </div>
+          </div>
+          <div id="peer-toolbar" role="group" aria-label="Agent 面板">
+            <button id="peer-switcher" class="peer-control" type="button" popovertarget="peer-picker" aria-controls="peer-picker" aria-expanded="false">
+              <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-users"/></svg><span>Agent 列表</span>
+              <span id="peer-count"></span><span class="permission-caret" aria-hidden="true"></span>
+            </button>
+            <div id="peer-picker" class="composer-popover" popover="auto" role="group" aria-label="Agent 列表">
+              <nav id="peer-slots" aria-label="切换 Agent"></nav>
+              <p id="peer-picker-empty" class="panel-note">还没有 Agent</p>
+            </div>
+            <label class="peer-control peer-split-control" title="分屏">
+              <input id="peer-split" type="checkbox" aria-label="分屏">
+              <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-columns"/></svg><span>分屏</span>
+            </label>
+            <button id="peer-add" class="peer-control" type="button" aria-label="新建 Agent" title="新建 Agent"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-plus"/></svg><span>新建 Agent</span></button>
+            <span class="peer-project" hidden><span class="context-divider" aria-hidden="true"></span><span id="peer-project-label" translate="no"></span></span>
+          </div>
+        </div>
+      </header>
+      <main class="spread">
+        <div class="conversation-pane">
+        <div id="pro-stage-bar" role="region" aria-label="当前工作区标签">
+          <div class="pro-stage-tab">
+            <span id="pro-stage-tab-kind">AGENT</span>
+            <span id="pro-stage-tab-title">新任务</span>
+          </div>
+          <div class="pro-stage-actions">
+            <button id="pro-stage-artifacts-btn" class="pro-stage-btn" type="button" title="打开成果中心"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-artifact"/></svg><span>成果</span></button>
+            <button id="pro-stage-bottom-btn" class="pro-stage-btn" type="button" aria-pressed="false" title="切换底部执行与终端面板"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-terminal"/></svg><span>输出与终端</span></button>
+          </div>
+        </div>
+        <section class="desk" aria-labelledby="title">
+          <div class="heading">
+            <h1 id="title">今天想做什么？</h1>
+            <p id="auto-hero-subtitle" class="auto-hero-subtitle"></p>
+            <p id="thread-date" class="thread-date" hidden></p>
+          </div>
+          <div id="connection" class="notice" role="status" hidden>
+            <span id="connection-text"></span>
+            <button type="button" id="reconnect" class="underlined">重新连接</button>
+          </div>
+          <section id="scene-actions" class="scene-actions" aria-label="工作现场" hidden><button id="scene-reopen" type="button" hidden>恢复工作现场</button><button id="scene-attention" type="button" hidden></button></section>
+          <button id="older-turns" type="button" class="underlined" hidden>查看更早的消息</button><div id="transcript" aria-label="当前对话"></div>
+          <section id="delegation-cards" aria-label="专业工作区委派" hidden></section>
+          <section id="chat-linked-tasks" aria-label="已交接任务" hidden></section>
+          <div class="compose-dock">
+          <button id="conversation-latest" type="button" hidden><span aria-hidden="true">↓</span><span>回到最新</span></button>
+          <div id="interactions" aria-live="polite"></div>
+          <form id="composer" aria-label="撰写消息">
+            <div id="chat-controls" hidden>
+              <span id="chat-capability" class="output-note" hidden></span>
+            </div>
+            <div class="sheet glass-surface"><span class="glass-optic" data-surface="composer" aria-hidden="true"></span>
+              <button id="composer-expand" type="button" aria-expanded="false" aria-controls="prompt" aria-label="展开输入区" title="展开输入区"><svg class="glyph expand-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-expand"/></svg><svg class="glyph collapse-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-collapse"/></svg></button>
+              <label class="visually-hidden" for="prompt">消息内容</label>
+              <textarea id="prompt" rows="4" maxlength="12000" placeholder="描述你想完成的事…" spellcheck="false" aria-describedby="shortcut" disabled></textarea>
+              <div id="composer-context" class="composer-context" aria-label="附加内容" hidden></div>
+              <div id="composer-references" class="composer-context" aria-label="已选引用" hidden></div>
+              <div class="toolbar">
+                <div class="tools">
+                  <button id="attach-file" type="button" class="composer-tool" aria-label="添加内容" title="添加内容" aria-haspopup="menu" aria-controls="composer-add-menu" aria-expanded="false" disabled><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-plus"/></svg></button>
+                  <button id="chat-artifacts" class="composer-tool" type="button" aria-haspopup="dialog" hidden><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-file"/></svg><span>交接</span></button>
+                  <button id="composer-permission" type="button" class="composer-tool" aria-label="对话权限" aria-haspopup="menu" aria-controls="composer-permission-menu" aria-expanded="false" disabled>
+                    <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-shield"/></svg><span id="permission-label">权限</span><span class="permission-caret" aria-hidden="true"></span>
+                  </button>
+                  <button id="composer-model" type="button" class="composer-tool" aria-haspopup="dialog" aria-controls="composer-model-menu" aria-expanded="false" disabled>
+                    <span id="composer-model-name">模型</span><span id="composer-effort-name" hidden></span><span class="permission-caret" aria-hidden="true"></span>
+                  </button>
+                  <div class="folder-tool">
+                    <button type="button" id="folder" aria-label="选择项目文件夹" disabled>
+                      <span class="folder-icon" aria-hidden="true"></span><span id="folder-label">选择文件夹</span>
+                    </button>
+                    <button type="button" id="clear-folder" aria-label="移除项目文件夹" title="移除项目文件夹" hidden>×</button>
+                  </div>
+                </div>
+                <div class="composer-actions"><span id="shortcut"><kbd>Enter</kbd> 发送 · <kbd>Shift + Enter</kbd> 换行</span><button type="submit" id="send" disabled><span id="send-label">发送</span></button></div>
+              </div>
+            </div>
+            <div class="caption">
+              <span id="model-info" aria-live="polite"></span>
+            </div>
+            <p id="catalog-note" class="output-note" role="status" hidden></p>
+            <div id="model-setup" class="notice model-setup" hidden>
+              <span id="model-setup-status" role="status"></span>
+              <button id="model-setup-settings" type="button" class="underlined">查看模型计价</button>
+            </div>
+            <div id="form-note" class="notice" role="status" hidden></div>
+            <div id="recovery" class="notice" role="status" hidden>
+              <span>上次发送尚未确认，正在核对对话记录。</span>
+              <button type="button" id="resume-send" class="underlined">确认并继续发送</button>
+            </div>
+          </form>
+          </div>
+          <div id="storage-note" class="notice" role="alert" hidden></div>
+          <div class="visually-hidden" id="announcement" role="status"></div>
+        </section>
+        <nav id="conversation-index" aria-label="对话关键节点" hidden>
+          <div id="conversation-ticks"></div>
+        </nav>
+        <div id="conversation-preview" role="tooltip" hidden></div>
+        <div id="pro-bottom-resizer" role="separator" aria-orientation="horizontal" aria-label="调整底部停靠面板高度" aria-valuemin="136" aria-valuemax="420" aria-valuenow="216" tabindex="0" hidden></div>
+        <section id="pro-bottom-dock" aria-label="底部执行与诊断面板" hidden>
+          <header class="pro-bottom-head">
+            <div id="pro-bottom-tabs" role="tablist" aria-label="底部面板视图">
+              <button type="button" role="tab" data-bottom-tab="timeline" aria-selected="true">执行时间线</button>
+              <button type="button" role="tab" data-bottom-tab="terminal" aria-selected="false">交互终端</button>
+              <button type="button" role="tab" data-bottom-tab="resources" aria-selected="false">资源与用量</button>
+              <button type="button" role="tab" data-bottom-tab="artifacts" aria-selected="false">关联成果</button>
+            </div>
+            <div class="pro-bottom-actions">
+              <button id="pro-bottom-popout" type="button" title="在右侧检查器打开">移至右侧</button>
+              <button id="pro-bottom-close" type="button" aria-label="关闭底部面板" title="关闭底部面板">×</button>
+            </div>
+          </header>
+          <div id="pro-bottom-content"></div>
+        </section>
+        </div>
+        <div id="pane-resizer" role="separator" aria-label="调整详情宽度" aria-orientation="vertical" aria-valuemin="270" aria-valuemax="720" aria-valuenow="288" tabindex="0" hidden></div>
+        <aside id="inspector" aria-labelledby="inspector-title" hidden>
+          <header class="pane-head">
+            <h2 id="inspector-title">检查器</h2>
+            <div class="pane-actions">
+              <button id="inspect-expand" class="pane-expand" type="button" aria-expanded="false" aria-controls="inspector" title="展开检查器" data-restore-title="还原检查器">
+                <svg class="glyph expand-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-expand"/></svg>
+                <svg class="glyph collapse-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-collapse"/></svg>
+                <span>展开</span>
+              </button>
+              <button id="inspect-close" class="pane-close" type="button" aria-label="关闭检查器" title="关闭检查器">×</button>
+            </div>
+          </header>
+          <nav id="inspect-tabs" aria-label="检查器视图"></nav>
+          <div id="inspect-content"></div>
+          <details id="task-record" class="task-record" hidden>
+            <summary>任务记录与用量</summary>
+            <div id="task-facts"></div>
+            <button id="rotate" type="button" class="underlined">换一个模型窗口</button>
+            <button id="pause-task" type="button" class="underlined">暂停任务</button>
+            <button id="retry-learning" type="button" class="underlined" hidden>重试经验整理</button>
+          </details>
+
+        </aside>
+        <aside id="team-panel" aria-labelledby="team-title" hidden>
+          <header class="pane-head">
+            <h2 id="team-title">任务协作</h2>
+            <div class="pane-actions">
+              <button id="team-expand" class="pane-expand" type="button" aria-expanded="false" aria-controls="team-panel" title="展开任务协作" data-restore-title="还原任务协作">
+                <svg class="glyph expand-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-expand"/></svg>
+                <svg class="glyph collapse-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-collapse"/></svg>
+                <span>展开</span>
+              </button>
+              <button id="team-close" class="pane-close" type="button" aria-label="关闭任务协作" title="关闭任务协作">×</button>
+            </div>
+          </header>
+          <div class="team-controls">
+            <label class="toggle-row"><input type="checkbox" id="team-enable"><span>允许当前任务分工</span></label>
+            <button id="worker-new" type="button">＋ 添加协作者</button>
+          </div>
+          <form id="worker-form" hidden>
+            <div class="form-field"><label for="worker-role">名称</label><input id="worker-role" maxlength="100" required data-required-message="collaboratorRoleRequired"></div>
+            <div class="form-field"><label for="worker-goal">子任务</label><textarea id="worker-goal" maxlength="4000" required data-required-message="collaboratorTaskRequired"></textarea></div>
+            <label>模型<select id="worker-model"></select></label>
+            <label>可编辑文件<textarea id="worker-files" placeholder="每行一个相对路径，留空为只读"></textarea></label>
+            <button type="submit">分派</button>
+          </form>
+          <div id="worker-list"></div>
+        </aside>
+      </main>
+      <main id="peer-space" aria-labelledby="peers-title" hidden>
+        <canvas id="workspace-loading-wave" aria-hidden="true" hidden></canvas>
+        <div id="peer-empty" hidden></div>
+        <p id="peer-notice" role="status" hidden></p>
+        <div id="peer-toast" role="status"></div>
+        <div id="peer-panes"></div>
+      </main>
+      <footer id="pro-status-bar" aria-label="Pro 工作台状态栏">
+        <div class="pro-status-group">
+          <span id="pro-status-conn" class="pro-status-item" data-state="online"><span class="pro-status-dot" aria-hidden="true"></span><span class="pro-status-conn-label">已连接</span></span>
+          <span class="pro-status-sep" aria-hidden="true"></span>
+          <span id="pro-status-workspace" class="pro-status-item">主工作台</span>
+          <span id="pro-status-sep-perm" class="pro-status-sep" aria-hidden="true"></span>
+          <span id="pro-status-perm" class="pro-status-item">工作区</span>
+          <span class="pro-status-sep" aria-hidden="true"></span>
+          <button id="pro-status-model" class="pro-status-item" type="button" title="切换模型与推理设置"><span id="pro-status-model-label">模型</span></button>
+          <span id="pro-status-role">Agent</span>
+        </div>
+        <div class="pro-status-group">
+          <div id="workspace-metrics" aria-label="模型用量" hidden>
+            <button id="workspace-usage" type="button" aria-controls="inspector" title="查看用量详情">
+              <span class="visually-hidden">查看用量详情</span>
+              <span id="usage-speed-reading" class="usage-reading">
+                <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 18a8 8 0 1 1 14 0m-7-4 4-5"/></svg>
+                <span class="visually-hidden">输出速度</span><span id="usage-speed">—</span>
+              </span>
+              <span id="usage-cache-reading" class="usage-reading" title="当前窗口已计量请求的缓存命中率">
+                <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="3"/><path d="M5 5.5V18a7 3 0 0 0 14 0V5.5M5 12a7 3 0 0 0 14 0"/></svg>
+                <span>缓存命中</span><span id="usage-cache">—</span>
+              </span>
+              <span id="usage-context-reading" class="usage-reading" title="当前窗口上次计量的输入占模型容量的比例">
+                <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24">
+                  <circle class="usage-ring-track" cx="12" cy="12" r="8"/>
+                  <circle id="usage-ring-fill" cx="12" cy="12" r="8" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 12 12)"/>
+                </svg>
+                <span class="visually-hidden">上下文占用</span><span id="usage-context">—</span>
+              </span>
+            </button>
+          </div>
+          <button id="pro-status-bottom" class="pro-status-item" type="button" title="切换底部执行面板">终端与输出</button>
+          <button id="pro-status-attention" class="pro-status-item" type="button" title="查看待处理事项"><span id="pro-status-attention-text">无待处理</span></button>
+          <button id="pro-status-layout" class="pro-status-item" type="button" title="管理命名布局预设">布局预设</button>
+        </div>
+      </footer>
+    </div>
+    <dialog id="workspace-dialog" aria-labelledby="workspace-heading">
+      <form id="workspace-form">
+        <h2 id="workspace-heading">创建工作区</h2>
+        <label>名称<input id="workspace-name" required maxlength="80"></label>
+        <fieldset id="workspace-definition">
+          <label>项目目录<input id="workspace-project" required placeholder="项目的绝对路径"></label><button id="workspace-browse" type="button">选择文件夹</button>
+          <details id="workspace-advanced" data-professional-only><summary>高级设置</summary>
+          <label>说明<input id="workspace-description" maxlength="500"></label>
+          <label>权限<select id="workspace-permission"><option value="project">项目内工作</option><option value="read">只读成员</option></select></label>
+          <label data-professional-only>项目写入策略<select id="space-strategy"><option value="draft">快照草稿</option><option value="worktree">独立 Git 工作树</option><option value="shared">共享目录，审阅后写入</option></select></label>
+          <label data-professional-only>协作模式<select id="space-collaboration"><option value="manual">手动建员</option><option value="autonomous">自主协作</option><option value="hybrid">固定团队与临时协作者</option></select></label>
+          <label data-professional-only>成员上限<input type="number" id="workspace-limit" value="32" min="0" required></label>
+          <label data-professional-only>最大委派深度<input id="space-depth" type="number" value="2" min="0"></label><label data-professional-only>自动创建额度<input id="space-auto" type="number" value="4" min="0"></label>
+          <label data-professional-only>工作区 Token 额度<input id="space-tokens" type="number" min="0" placeholder="继承全局额度"></label><label data-professional-only>每成员 Token 额度<input id="space-agent-tokens" type="number" min="0" placeholder="继承工作区额度"></label>
+          <label data-professional-only>网络请求额度<input id="space-network" type="number" min="0" placeholder="继承全局额度"></label><label data-professional-only>传输字节额度<input id="space-bytes" type="number" min="0" placeholder="继承全局额度"></label>
+          <label data-professional-only>总请求上限<input type="number" id="workspace-requests" min="0" step="1" placeholder="不限"></label>
+          <label data-professional-only>总预算（美元）<input type="number" id="workspace-usd" min="0" step="any" placeholder="不限"></label>
+          </details>
+        </fieldset>
+        <div id="workspace-lifecycle" hidden><button type="button" id="workspace-pause">暂停</button><button type="button" id="workspace-archive">归档</button></div>
+        <p id="workspace-error" role="alert"></p>
+        <div class="peer-actions"><button type="button" id="workspace-dismiss">关闭</button><button type="submit">保存</button></div>
+      </form>
+    </dialog>
+    <div id="brand-mode-menu" class="composer-popover brand-mode-popover" popover="auto" role="menu" aria-label="切换工作模式">
+      <p class="composer-menu-label">切换工作模式</p>
+      <button type="button" class="brand-mode-option" role="menuitemradio" data-target-mode="auto" aria-checked="true">
+        <span class="brand-mode-opt-icon" aria-hidden="true"><img src="./hippo-mark.svg" alt="" width="20" height="20"></span>
+        <span class="brand-mode-opt-copy">
+          <strong>Hippo Auto</strong>
+          <small>智能助手 · 对话优先，简洁专注</small>
+        </span>
+        <svg class="glyph brand-mode-check" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-check"/></svg>
+      </button>
+      <button type="button" class="brand-mode-option" role="menuitemradio" data-target-mode="pro" aria-checked="false">
+        <span class="brand-mode-opt-icon is-pro" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24"><use href="#workspace-layout"/></svg></span>
+        <span class="brand-mode-opt-copy">
+          <strong>Hippo Pro</strong>
+          <small>专业工作台 · 多面板停靠与布局预设</small>
+        </span>
+        <svg class="glyph brand-mode-check" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-check"/></svg>
+      </button>
+      <div class="brand-mode-divider" role="separator"></div>
+      <button type="button" id="brand-mode-about" class="brand-mode-footer" role="menuitem">
+        <span>Hippo Desktop 1.2</span>
+        <small>关于与设置</small>
+      </button>
+    </div>
+    <div id="composer-add-menu" class="composer-popover" popover="auto" role="menu" aria-label="添加内容"></div>
+    <div id="composer-permission-menu" class="composer-popover" popover="auto" role="menu" aria-label="对话权限"></div>
+    <div id="composer-model-menu" class="composer-popover" popover="auto" role="dialog" aria-label="模型与任务设置">
+      <div id="model-menu-picker">
+        <div class="composer-model-fields">
+          <label for="model">模型</label>
+          <select id="model" aria-describedby="model-info" disabled><option value="">正在读取模型…</option></select>
+          <small id="model-chat-capability" class="panel-note" hidden></small>
+          <div id="effort-tool" hidden>
+            <label for="reasoning-effort">推理等级</label>
+            <select id="reasoning-effort" disabled><option value="">模型默认</option></select>
+          </div>
+        </div>
+        <div class="model-menu-links">
+          <button id="model-connection-options" type="button" aria-controls="model-connection-panel">模型连接</button>
+          <button id="budget-options" type="button" aria-controls="model-budget-panel" hidden>任务预算</button>
+        </div>
+      </div>
+      <div id="model-menu-detail" hidden>
+        <header class="model-menu-head">
+          <button id="model-menu-back" type="button" class="underlined">返回</button>
+          <h3 id="model-menu-title"></h3>
+        </header>
+        <section id="model-connection-panel" class="model-menu-section" aria-labelledby="model-menu-title" hidden>
+          <label for="local-origin">本机模型地址</label>
+          <input id="local-origin" type="url" placeholder="自动发现 Ollama / LM Studio" autocomplete="off" spellcheck="false">
+          <div class="model-menu-actions">
+            <button id="save-origin" type="button" class="underlined">保存连接</button>
+            <button id="refresh-models" type="button" class="underlined" hidden>刷新模型</button>
+          </div>
+          <div class="model-menu-actions">
+            <button id="native-models" type="button" class="underlined">读取 DSH 模型</button>
+            <button id="cloud-models" type="button" class="underlined" hidden>获取云端模型</button>
+          </div>
+          <p id="model-connection-note" class="notice" role="status" hidden></p>
+        </section>
+        <section id="model-budget-panel" class="model-menu-section" aria-labelledby="model-menu-title" hidden>
+          <p id="project-info" class="panel-note" hidden></p>
+          <label for="request-budget">模型请求上限</label>
+          <input id="request-budget" form="composer" type="number" min="1" step="1" placeholder="不限">
+          <label for="usd-budget">费用上限（美元）</label>
+          <input id="usd-budget" form="composer" type="number" min="0" step="0.01" placeholder="不限">
+          <p class="panel-note">主助手和协作者共用额度。云端单次费用上限无法确认时，设置美元上限会阻止云端请求。</p>
+        </section>
+      </div>
+    </div>
+    <dialog id="workspace-sheet" aria-labelledby="workspace-sheet-title">
+      <header><h2 id="workspace-sheet-title"></h2><button id="workspace-sheet-close" type="button">关闭</button></header>
+      <div id="workspace-sheet-content"></div><p id="workspace-sheet-status" role="status" hidden></p>
+    </dialog>
+    <dialog id="chat-handoff" aria-labelledby="chat-handoff-title">
+      <header><h2 id="chat-handoff-title">任务交接</h2><button type="button" id="handoff-close">关闭</button></header>
+      <div class="handoff-fields">
+        <article id="handoff-human" class="handoff-human" hidden><h3 id="handoff-human-title" translate="no"></h3><p id="handoff-human-source" class="panel-note" translate="no"></p>
+          <div id="handoff-human-body" class="answer" translate="no"></div></article>
+        <details id="handoff-sources"><summary>来源与文稿版本</summary>
+          <div class="handoff-line"><label>来源对话<select id="handoff-origin"></select></label><button id="handoff-continue" type="button" hidden>返回来源对话</button></div>
+          <p id="handoff-adapter" class="output-note"></p><div class="handoff-line">
+          <label>文稿<select id="handoff-artifact"></select></label>
+          <label>修订版本<select id="handoff-revision"></select></label>
+        </div></details>
+        <details id="handoff-edit"><summary>编辑或导入文稿</summary>
+        <label>Markdown 正文<textarea id="handoff-text" rows="6" spellcheck="false" placeholder="在这里粘贴或编辑 Markdown"></textarea></label>
+        <div class="handoff-actions"><button type="button" id="handoff-add-input">引用输入文件</button>
+          <input type="file" id="handoff-input-file" multiple hidden><span id="handoff-inputs" class="output-note" role="status"></span></div>
+        <p id="handoff-digest" class="output-note" translate="no" data-professional-only></p>
+        <div class="handoff-actions">
+          <button id="handoff-save" type="button">保存修订</button><button id="handoff-import" type="button">导入 Markdown 文件</button>
+          <input id="handoff-file" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden>
+          <button id="handoff-export" type="button">导出已选修订</button>
+        </div></details>
+        <div class="handoff-line">
+          <label>执行工作区<select id="handoff-target"></select></label>
+          <button type="button" id="handoff-dispatch">发送给 Agent</button>
+        </div>
+        <details id="handoff-execution"><summary>执行设置</summary><label>执行模型<select id="handoff-model"></select></label></details>
+        <details><summary>就绪文稿的自动交接</summary>
+          <p id="handoff-policy-state" class="output-note"></p>
+          <div class="handoff-actions"><button type="button" id="handoff-policy-toggle">授权此来源</button>
+            <button type="button" id="handoff-ready" hidden>标为就绪并交接</button></div>
+        </details>
+        <section><h3>已交接任务</h3><div id="handoff-receipts"></div></section>
+        <details id="handoff-decisions"><summary>目标、决定与待解问题</summary><div id="handoff-decision-list"></div>
+          <div class="handoff-line"><label>记录类型<select id="handoff-decision-status">
+            <option value="goal">当前目标</option><option value="accepted">用户决定</option><option value="proposed">待讨论建议</option>
+            <option value="open">待解问题</option><option value="superseded">已取代</option>
+          </select></label><label>关联此前记录<select id="handoff-supersedes"></select></label></div>
+          <label>记录内容<textarea id="handoff-decision-text" rows="2"></textarea></label>
+          <button type="button" id="handoff-decision-save">保存记录</button>
+        </details>
+      </div><p id="handoff-note" role="status" aria-live="polite"></p>
+    </dialog>
+    <dialog id="composer-tool-dialog" aria-labelledby="composer-tool-title">
+      <form id="composer-tool-form">
+        <header><h2 id="composer-tool-title"></h2><button id="composer-tool-close" type="button" aria-label="关闭">×</button></header>
+        <div id="composer-tool-fields"></div>
+        <p id="composer-tool-note" role="status" hidden></p>
+        <footer><button id="composer-tool-cancel" type="button">取消</button><button id="composer-tool-confirm" type="submit"></button></footer>
+      </form>
+    </dialog>
+    <div id="reply-menu" popover="auto" role="menu" aria-label="回复操作"></div>
+    <dialog id="reply-hooks" aria-labelledby="reply-hooks-title">
+      <header><h2 id="reply-hooks-title">钩子统计信息</h2><form method="dialog"><button type="submit" aria-label="关闭钩子统计">×</button></form></header>
+      <p id="reply-hooks-status" class="panel-note" role="status"></p>
+      <div id="reply-hooks-details"></div>
+    </dialog>
+    <dialog id="peer-dialog" class="peer-dialog" aria-labelledby="peer-dialog-title">
+      <form id="peer-form" novalidate>
+        <header class="peer-dialog-head"><h2 id="peer-dialog-title">新建独立 Agent</h2></header>
+        <div class="peer-dialog-body">
+          <div class="peer-field">
+            <label for="peer-name">名称</label>
+            <input id="peer-name" required maxlength="80" autocomplete="off" aria-describedby="peer-name-error">
+            <p class="field-error" id="peer-name-error" hidden></p>
+          </div>
+          <div class="peer-field">
+            <label for="peer-project">项目目录</label>
+            <div class="peer-path">
+              <input id="peer-project" required placeholder="项目的完整路径" aria-describedby="peer-project-error">
+              <button id="peer-browse" type="button">选择文件夹</button>
+            </div>
+            <p class="field-error" id="peer-project-error" hidden></p>
+          </div>
+          <div class="peer-field">
+            <label for="peer-model">模型</label>
+            <select id="peer-model" required aria-describedby="peer-model-error"></select>
+            <p class="field-error" id="peer-model-error" hidden></p>
+          </div>
+          <div class="peer-field">
+            <label for="peer-access">工作权限</label>
+            <select id="peer-access"><option value="draft">编辑私有草稿，由你确认合入</option><option value="read">只读项目</option></select>
+          </div>
+          <div class="peer-field">
+            <label for="peer-preset">DSH 预设</label>
+            <select id="peer-preset"><option value="">使用默认预设</option></select>
+          </div>
+          <details class="peer-budget" data-professional-only>
+            <summary>每项任务的预算</summary>
+            <div class="peer-budget-fields">
+              <div class="peer-field">
+                <label for="peer-requests">模型请求上限</label>
+                <input type="number" min="1" step="1" id="peer-requests" placeholder="不限" aria-describedby="peer-requests-error">
+                <p class="field-error" id="peer-requests-error" hidden></p>
+              </div>
+              <div class="peer-field">
+                <label for="peer-usd">费用上限（美元）</label>
+                <input type="number" min="0" step="0.01" id="peer-usd" placeholder="不限" aria-describedby="peer-usd-error">
+                <p class="field-error" id="peer-usd-error" hidden></p>
+              </div>
+            </div>
+          </details>
+          <p id="peer-form-error" class="field-error" role="alert" hidden></p>
+        </div>
+        <footer class="peer-dialog-footer"><button type="button" id="peer-dismiss">取消</button><button type="submit" id="peer-create" class="peer-primary">创建 Agent</button></footer>
+      </form>
+    </dialog>
+    <dialog id="peer-end-dialog" class="peer-dialog" aria-labelledby="peer-end-title" aria-describedby="peer-end-name peer-end-description">
+      <form id="peer-end-form">
+        <header class="peer-dialog-head"><h2 id="peer-end-title">结束这个 Agent？</h2></header>
+        <div class="peer-dialog-body peer-end-summary">
+          <p id="peer-end-name" translate="no"></p>
+          <p id="peer-end-description">此 Agent 的任务将停止。项目文件和已有任务记录会保留。</p>
+          <p id="peer-end-error" class="peer-field-error" role="alert" hidden></p>
+        </div>
+        <footer class="peer-dialog-footer"><button type="button" id="peer-end-cancel" autofocus>取消</button><button type="submit" id="peer-end-confirm">结束并移除</button></footer>
+      </form>
+    </dialog>
+    <dialog id="command-dialog" aria-labelledby="command-title">
+      <header><h2 id="command-title">搜索项目、对话与命令</h2><button type="button" id="command-close" aria-label="关闭搜索">Esc</button></header>
+      <input id="command-input" type="search" autocomplete="off" placeholder="输入项目名、任务或命令…" aria-label="搜索项目、对话与命令" role="combobox" aria-expanded="true" aria-controls="command-list">
+      <div id="command-list" role="listbox"></div>
+    </dialog>
+    <dialog id="settings-dialog" aria-labelledby="settings-title">
+      <div class="settings-shell">
+        <nav id="settings-nav" aria-label="设置类别">
+          <h2 id="settings-title">设置</h2>
+          <button type="button" data-settings="general">外观与交互</button>
+          <button type="button" data-settings="models">模型与连接</button>
+          <button type="button" data-settings="storage">工作区与协作</button>
+          <button type="button" data-settings="permissions">权限与工具</button>
+          <button type="button" data-settings="memory">记忆与经验</button>
+          <button type="button" data-settings="skills">扩展</button>
+          <button type="button" data-settings="usage">用量与存储</button>
+          <button type="button" data-settings="about">更新与关于</button>
+        </nav>
+        <section class="settings-main"><header><h3 id="settings-section"></h3><button id="settings-close" aria-label="关闭设置"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#workspace-close"/></svg></button></header>
+          <nav id="settings-subnav" aria-label="此分类中的设置" hidden></nav>
+          <div id="settings-content"></div><p id="settings-note" role="status" aria-live="polite"></p></section>
+      </div>
+    </dialog>
+
+    <dialog id="folder-dialog" aria-labelledby="folder-title">
+      <form method="dialog" id="path-form">
+        <h2 id="folder-title">选择项目文件夹</h2>
+        <label for="folder-path">输入本机文件夹的完整路径</label>
+        <input id="folder-path" type="text" maxlength="4096" autocomplete="off" spellcheck="false" required data-required-message="projectFolderRequired" data-error-target="path-error">
+        <p id="path-error" class="field-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" id="path-cancel" class="text-button">取消</button>
+          <button type="submit" class="dialog-confirm">使用文件夹</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

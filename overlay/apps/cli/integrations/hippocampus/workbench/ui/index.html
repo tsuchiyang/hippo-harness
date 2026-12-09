@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+    <title>Hippo</title>
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="window-caption" aria-hidden="true"></div>
+    <a class="skip-link" href="#main" data-i18n="skipToContent"></a>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand"><img class="product-mark" src="/hippo-mark.svg" alt="" width="30" height="30"><span class="wordmark" data-i18n="appName"></span></div>
+        <nav data-i18n-aria="navigation">
+          <a class="nav-button return-link" href="./"><span aria-hidden="true">←</span><span data-i18n="backToConversation"></span></a>
+          <button type="button" class="nav-button" data-view="tasks" aria-current="page"><span data-i18n="tasks"></span><span id="nav-task-count" class="nav-count"></span></button>
+          <button type="button" class="nav-button" data-view="agents"><span data-i18n="agents"></span><span id="nav-agent-count" class="nav-count"></span></button>
+        </nav>
+        <div class="sidebar-footer"><button id="theme-toggle" type="button" class="button subtle"></button></div>
+      </aside>
+
+      <main id="main" tabindex="-1">
+        <header class="page-header">
+          <h1 id="page-title" data-i18n="tasksHeading"></h1>
+          <div class="toolbar">
+            <span id="connection-state" class="connection-label" data-state="connecting" role="status" data-i18n="connecting"></span>
+            <span id="offline-help" class="sr-only" data-i18n="offlineHint"></span>
+            <button id="offline-example" type="button" class="button" aria-describedby="offline-help" data-i18n="offline" disabled></button>
+            <button id="show-dispatch" type="button" class="button primary" aria-expanded="false" aria-controls="dispatch-panel" data-i18n="newTask"></button>
+          </div>
+        </header>
+        <div id="connection-notice" class="notice warning" hidden><span id="connection-message" role="alert"></span><button id="refresh" type="button" class="button compact" data-i18n="refresh"></button></div>
+
+        <section id="tasks-view" aria-labelledby="page-title">
+          <div class="stats" id="task-filters" data-i18n-aria="taskFilters">
+            <button type="button" class="stat" data-filter="all" aria-pressed="true"><span data-i18n="all"></span><span class="stat-value" data-count="all">—</span></button>
+            <button type="button" class="stat" data-filter="active" aria-pressed="false"><span data-i18n="active"></span><span class="stat-value" data-count="active">—</span></button>
+            <button type="button" class="stat" data-filter="waiting" aria-pressed="false"><span data-i18n="waiting"></span><span class="stat-value" data-count="waiting">—</span></button>
+            <button type="button" class="stat" data-filter="accepted" aria-pressed="false"><span data-i18n="accepted"></span><span class="stat-value" data-count="accepted">—</span></button>
+            <button type="button" class="stat" data-filter="attention" aria-pressed="false"><span data-i18n="attention"></span><span class="stat-value" data-count="attention">—</span></button>
+            <button type="button" class="stat" data-filter="history" aria-pressed="false"><span data-i18n="history"></span><span class="stat-value" data-count="history">—</span></button>
+          </div>
+
+          <section id="dispatch-panel" class="panel composer" aria-labelledby="new-task-title" hidden>
+            <div class="section-heading"><h2 id="new-task-title" data-i18n="newTask"></h2></div>
+            <form id="task-form" novalidate>
+              <div class="task-fields">
+                <div class="field"><label for="task-agent" data-i18n="chooseAgent"></label><select id="task-agent" name="agentId" required disabled></select></div>
+                <div class="field"><label for="task-title" data-i18n="taskTitle"></label><input id="task-title" name="title" type="text" maxlength="160" required data-i18n-placeholder="taskTitlePlaceholder" aria-describedby="task-plan-hint" autocomplete="off"></div>
+                <button id="task-submit" type="submit" class="button primary" data-i18n="submit" disabled></button>
+              </div>
+              <p id="task-plan-hint" class="field-hint" data-i18n="taskPlanHint"></p>
+              <p id="selected-agent-info" class="field-hint" hidden></p>
+              <details class="dependency-picker"><summary><span data-i18n="dependencyHeading"></span><span id="dependency-count" class="muted"></span></summary><p class="field-hint" data-i18n="dependencyHint"></p><div id="dependency-options" class="dependency-options"></div></details>
+              <p id="task-error" class="form-error" role="alert" hidden></p>
+            </form>
+          </section>
+
+          <div class="task-workspace">
+            <section class="panel task-list-panel" aria-labelledby="task-list-title">
+              <div class="section-heading"><h2 id="task-list-title" data-i18n="taskList"></h2><span id="visible-task-count" class="muted"></span></div>
+              <div id="task-loading" class="skeleton-list" aria-hidden="true"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+              <div id="task-list" class="task-list"></div>
+              <div id="task-empty" class="empty-state" hidden><h3 id="task-empty-title" data-i18n="emptyTasks"></h3><p id="task-empty-hint" class="muted" data-i18n="emptyTasksHint"></p><button id="empty-task-action" type="button" class="button" data-i18n="addAgentLink"></button></div>
+            </section>
+            <section id="task-detail" class="panel detail-panel" aria-labelledby="detail-title">
+              <div id="detail-empty" class="empty-state"><h2 data-i18n="chooseTask"></h2></div>
+              <div id="detail-content" hidden>
+                <button id="back-to-tasks" class="button subtle compact" type="button" data-i18n="backToTasks"></button>
+                <div class="detail-heading"><p class="eyebrow" data-i18n="details"></p><h2 id="detail-title" tabindex="-1"></h2><div id="detail-status"></div></div>
+                <div id="detail-actions" class="actions"><button id="cancel-task" class="button danger" type="button" data-i18n="cancel"></button><button id="retry-task" class="button" type="button" data-i18n="retryTask"></button><button id="view-verification" class="button" type="button" data-i18n="viewVerification" hidden></button><button id="export-task" class="button" type="button" data-i18n="export"></button></div>
+                <p id="detail-action-hint" class="field-hint"></p>
+                <p id="detail-error" class="notice error" hidden></p>
+                <dl id="detail-meta" class="metadata"></dl>
+                <section id="receipt-section" class="detail-section" aria-labelledby="receipt-title">
+                  <h3 id="receipt-title" tabindex="-1" data-i18n="receiptHeading"></h3>
+                  <p class="muted" data-i18n="receiptHint"></p>
+                  <div id="receipt-summary" class="receipt-summary"></div><div id="receipt-list"></div>
+                </section>
+                <details id="raw-result" hidden><summary data-i18n="rawResult"></summary><pre id="raw-result-data" class="raw-data" tabindex="0"></pre></details>
+                <section id="export-result" class="detail-section" hidden><h3 data-i18n="exportReady"></h3><label for="export-directory" class="sr-only" data-i18n="exportDirectory"></label><input id="export-directory" class="mono" type="text" readonly><button id="copy-export" class="button compact" type="button" data-i18n="copyPath"></button></section>
+                <section class="detail-section" aria-labelledby="messages-title"><h3 id="messages-title" data-i18n="messages"></h3><div id="messages" class="messages"></div><form id="message-form" novalidate><label for="message-text" class="sr-only" data-i18n="messageLabel"></label><textarea id="message-text" rows="3" maxlength="8000" data-i18n-placeholder="messagePlaceholder" aria-describedby="message-hint"></textarea><div class="message-footer"><p id="message-hint" class="field-hint" data-i18n="messageHint"></p><button id="message-send" class="button" type="submit" data-i18n="send" disabled></button></div><p id="message-error" class="form-error" role="alert" hidden></p></form></section>
+                <section class="detail-section" aria-labelledby="logs-title"><h3 id="logs-title" data-i18n="logs"></h3><ol id="task-logs" class="log-list"></ol></section>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section id="agents-view" aria-labelledby="page-title" hidden>
+          <div class="agents-layout">
+            <section class="panel" aria-labelledby="add-agent-title"><h2 id="add-agent-title" data-i18n="addAgent"></h2><form id="agent-form" novalidate><div class="field"><label for="agent-name" data-i18n="agentName"></label><input id="agent-name" name="name" type="text" maxlength="120" data-i18n-placeholder="agentNamePlaceholder" required autocomplete="off"></div><div class="field"><label for="control-path" data-i18n="controlPath"></label><input id="control-path" name="controlPath" type="text" maxlength="4096" data-i18n-placeholder="controlPathPlaceholder" aria-describedby="control-path-hint" required spellcheck="false" autocomplete="off"><p id="control-path-hint" class="field-hint" data-i18n="controlPathHint"></p></div><p class="field-hint" data-i18n="ordinaryModel"></p><button id="agent-submit" type="submit" class="button primary" data-i18n="addAgent" disabled></button><p id="agent-error" class="form-error" role="alert" hidden></p></form></section>
+            <section aria-labelledby="agent-list-title"><div class="section-heading"><h2 id="agent-list-title" data-i18n="agentList"></h2></div><div id="agent-list" class="agent-list"></div><div id="agent-empty" class="panel empty-state" hidden><h3 data-i18n="emptyAgents"></h3><p class="muted" data-i18n="emptyAgentsHint"></p></div></section>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div id="notification" class="notification" role="status" aria-live="polite" hidden><span id="notification-text"></span><button id="dismiss-notification" class="button subtle compact" type="button" data-i18n="dismiss"></button></div>
+  </body>
+</html>

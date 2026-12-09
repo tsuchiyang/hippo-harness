@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "upstream": {
+    "url": "https://github.com/deepseek-ai/deepseek-harness.git",
+    "commit": "2e39e70496aa02986ca6a820c5d497e816b69d7e",
+    "tree": "4fbe028266d089667f10986bffed8780826f19c6",
+    "version": "0.2.2-rc.5"
+  },
+  "productBasis": {
+    "revision": "2b4cf31c9cf65f96930c7e6f4815679d3b85eb3a",
+    "tree": "f70e4d30c6b26b010b3605575352add853d745f8",
+    "productVersion": "1.2.0-preview.8 / Phase 2A"
+  },
+  "runtime": {
+    "repository": "https://github.com/tsuchiyang/hippocampus-runtime",
+    "version": "0.1.0a1+hippo.preview.1",
+    "productSourceRevision": "3d397361cab804ae1e752464220aab1203f5b39b",
+    "productWheelSHA256": "6c2215bd571845a8749f1a6fe55d610022fb7fa8acca5a44e57a8e234d8dbf9e",
+    "publicCommit": "c3963b6a173e5fe711b7ff2abbc7364b3b68e205"
+  },
+  "publicTree": "37217422511b790c66f143b773d067dbf471e6ab",
+  "overlayFiles": 313,
+  "sourceDate": "2026-12-09T00:00:00Z"
+}

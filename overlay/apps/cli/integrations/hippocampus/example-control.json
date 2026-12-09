@@ -1,0 +1,46 @@
+{
+  "schema": "hippocampus-harness/v2",
+  "python": "C:/example/hippocampus-runtime/.venv/Scripts/python.exe",
+  "runtime": "C:/example/hippocampus-runtime",
+  "provider": {
+    "kind": "loopback-chat",
+    "origin": "http://127.0.0.1:8080",
+    "model": "replace-with-your-local-model",
+    "timeoutSeconds": 60
+  },
+  "window": {
+    "policy": "budget",
+    "capacity": 32000,
+    "soft": 18000,
+    "nextUpper": 5000,
+    "reserve": 2048,
+    "freshOverhead": 2048,
+    "compactionRatio": 0.8,
+    "maxRequests": 12
+  },
+  "spec": {
+    "schema": "hippocampus-harness-run/v1",
+    "name": "Local maintenance",
+    "project_root": "C:/example/project",
+    "input_paths": ["notes/status.txt"],
+    "policy": { "backend": "local", "max_attempts_per_task": 2, "worker_timeout_seconds": 180 },
+    "tasks": [
+      {
+        "key": "update-status",
+        "task": {
+          "task_id": "unbound",
+          "goal": "Set notes/status.txt to ready followed by a newline.",
+          "scope": "local-maintenance",
+          "acceptance_criteria": ["The file contains exactly ready followed by a newline."],
+          "environment": { "platform": "windows" },
+          "context_artifacts": ["notes/status.txt"]
+        },
+        "allowed_changes": ["notes/status.txt"],
+        "verification_files": [],
+        "checks": [
+          ["C:/example/hippocampus-runtime/.venv/Scripts/python.exe", "-I", "-B", "-c", "from pathlib import Path; assert Path('notes/status.txt').read_bytes() == b'ready\\n'"]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/core/agent-loop/README.md
+/:
+  en: cb3f91d54eee30e5
+  zh: cb3f91d54eee30e5
+/description-the-default-agent-driver-for-users-and-maintainers-choosing-configuring-or-debugging-how-agents-are-created-and-how-turns-and-steps-run-kind-package-reference:
+  en: c6ad06edd0b1789e
+  zh: 33fe7e759ae4bcc0
+/deepseek-ai-dsh-agent-loop:
+  en: b711ded29c7b9a17
+  zh: cbccba927743f35f
+/deepseek-ai-dsh-agent-loop/summary:
+  en: bfe7244282372218
+  zh: 1c120f9762fe7765
+/deepseek-ai-dsh-agent-loop/table-of-contents:
+  en: eb6ed279e78f8b65
+  zh: 5583226de8ecca29
+/deepseek-ai-dsh-agent-loop/use-this-package:
+  en: 35a960c0100a6aa4
+  zh: 438e133fb4c24a9e
+/deepseek-ai-dsh-agent-loop/use-this-package/configure-declarative-agents:
+  en: b8b91b23d59deb8e
+  zh: a3b1accfd5844ae3
+/deepseek-ai-dsh-agent-loop/use-this-package/create-or-resume-agents-programmatically:
+  en: 82ec792637e8e57f
+  zh: e32f8ec5ee17afcf
+/deepseek-ai-dsh-agent-loop/use-this-package/what-a-step-does:
+  en: b789acbbfd6a3094
+  zh: 85b4d093ae23ce7d
+/deepseek-ai-dsh-agent-loop/understand-the-implementation:
+  en: 84375f4480320e23
+  zh: 689ddef614ebe1ae
+/deepseek-ai-dsh-agent-loop/understand-the-implementation/design-concept:
+  en: 030202c112f89366
+  zh: 621d53ed755cafa3
+/deepseek-ai-dsh-agent-loop/understand-the-implementation/request-headers-and-adapter-defaults:
+  en: 21547fd3591f1ff7
+  zh: 80b622e5a0827505
+/deepseek-ai-dsh-agent-loop/understand-the-implementation/source-map:
+  en: 76c234b1822efc91
+  zh: b6dc68a3fd04d5b0
+/deepseek-ai-dsh-agent-loop/understand-the-implementation/creation-and-teardown:
+  en: d2896538e6ed265a
+  zh: b4b535c778b107b7
+/deepseek-ai-dsh-agent-loop/understand-the-implementation/persistence-integration:
+  en: e796c442d8ce8fcf
+  zh: 051b43f5d3a94ad7
+/deepseek-ai-dsh-agent-loop/understand-the-implementation/turn-and-step-flow:
+  en: 4bd3c8b4a9ee8cf8
+  zh: 2f4965a3197bed0e
+/deepseek-ai-dsh-agent-loop/understand-the-implementation/failure-and-cancellation:
+  en: eea56903c4ff82f5
+  zh: c0d5abb5767780ed
+/deepseek-ai-dsh-agent-loop/further-exploration:
+  en: 4eaa13eac62ccc6b
+  zh: 4e5326b1f2a546d9
+/deepseek-ai-dsh-agent-loop/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/deepseek-ai-dsh-agent-loop/model-experience/complete-conversation-request:
+  en: 5507d83eb979c737
+  zh: 0ffde85d627b3933
+/deepseek-ai-dsh-agent-loop/model-experience/complete-conversation-request/what-the-model-sees:
+  en: 5535c140d026135c
+  zh: 9364a413606fe3e4
+/deepseek-ai-dsh-agent-loop/model-experience/complete-conversation-request/token-effect:
+  en: ad93d8d61968a25d
+  zh: 268ff858b0fa96e8
+/deepseek-ai-dsh-agent-loop/model-experience/complete-conversation-request/kv-cache-effect:
+  en: 12a2fc9e3654ddbf
+  zh: 133b7ca59925c82a
+/deepseek-ai-dsh-agent-loop/model-experience/runtime-context-reminders:
+  en: 26e77ac20c98b259
+  zh: fdb8ff9283361077
+/deepseek-ai-dsh-agent-loop/model-experience/runtime-context-reminders/what-the-model-sees:
+  en: 68708ef860055484
+  zh: ab6c1adf49781491
+/deepseek-ai-dsh-agent-loop/model-experience/runtime-context-reminders/token-effect:
+  en: 23892a2e82df1adc
+  zh: e7d01e3b28da6bcd
+/deepseek-ai-dsh-agent-loop/model-experience/runtime-context-reminders/kv-cache-effect:
+  en: c7a9803ccea0c7d3
+  zh: ba8a882feebe3132
+/deepseek-ai-dsh-agent-loop/model-experience/retained-message-history:
+  en: 50d33d852dec1e28
+  zh: ec15695304f25f38
+/deepseek-ai-dsh-agent-loop/model-experience/retained-message-history/what-the-model-sees:
+  en: 0a36273eff0815fd
+  zh: 1aa1e856d8b1afc9
+/deepseek-ai-dsh-agent-loop/model-experience/retained-message-history/token-effect:
+  en: 91552b9cbef55638
+  zh: 6e835a66d984f62d
+/deepseek-ai-dsh-agent-loop/model-experience/retained-message-history/kv-cache-effect:
+  en: 2b82cd95e6335e91
+  zh: 2275f0c808427bf1
+/deepseek-ai-dsh-agent-loop/model-experience/undispatched-calls-after-cancellation:
+  en: a7afa95628111dd8
+  zh: 1d72925e9915f75f
+/deepseek-ai-dsh-agent-loop/model-experience/undispatched-calls-after-cancellation/what-the-model-sees:
+  en: e3c07034229f15ed
+  zh: b0ee0507606b34ce
+/deepseek-ai-dsh-agent-loop/model-experience/undispatched-calls-after-cancellation/token-effect:
+  en: 7c139b3584615343
+  zh: 02d5d8239b502b06
+/deepseek-ai-dsh-agent-loop/model-experience/undispatched-calls-after-cancellation/kv-cache-effect:
+  en: 1750eea3cc5bf2d8
+  zh: 519d37b0cb4467a7
+/deepseek-ai-dsh-agent-loop/model-experience/unanswered-calls-after-step-failure:
+  en: 0f150799ee294e40
+  zh: 4c283b07367dfa4a
+/deepseek-ai-dsh-agent-loop/model-experience/unanswered-calls-after-step-failure/what-the-model-sees:
+  en: a62feae35f09ff13
+  zh: d20a0172d86f6515
+/deepseek-ai-dsh-agent-loop/model-experience/unanswered-calls-after-step-failure/token-effect:
+  en: cefdf878a21a681a
+  zh: 96d8271b257478d6
+/deepseek-ai-dsh-agent-loop/model-experience/unanswered-calls-after-step-failure/kv-cache-effect:
+  en: 83531f2a13cc1f0e
+  zh: 81a780d637dd8c5d
+/deepseek-ai-dsh-agent-loop/known-limitations-and-deferred-work:
+  en: 4d3e0f14fd5e0f19
+  zh: f4cd2b3d07e42dce
+/deepseek-ai-dsh-agent-loop/known-limitations-and-deferred-work/dev-note:
+  en: 34651d247c0d1bba
+  zh: b8b78bf26d28e4d6

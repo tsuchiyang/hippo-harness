@@ -1,0 +1,13 @@
+# The stock desktop Host and all four native presets come from the profile's bundles.
+# Hippo owns the task lifecycle and the request meter.
+- id: session-title-llm
+  disabled: true
+- id: session-persistence-jsonl
+  config:
+    root: !!js dshHomePath('sessions')
+    compression: none
+- id: web-runtime
+  config:
+    printUrl: false
+    openBrowser: false
+    surfaceContext: true

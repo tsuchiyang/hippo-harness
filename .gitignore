@@ -1,0 +1,13 @@
+/build/
+/dist/
+/node_modules/
+/.venv/
+**/__pycache__/
+*.py[cod]
+.codex-memory/
+*.whl
+*.sqlite*
+*.db
+.env
+.env.*
+/.qa/

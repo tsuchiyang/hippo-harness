@@ -1,0 +1,15 @@
+{
+  "formatVersion": 2,
+  "roots": [
+    {"key":"event:hippocampus/window","kind":"event","event":"hippocampus/window","surface":false,"digest":"7b5cb0a57a1ec2e070c08e5ea6ddd703671183331e054283515f822010795eb3"}
+  ],
+  "types": [],
+  "nodes": {
+    "0657d3ca5ac4e7bf": {"kind":"primitive","type":"number"},
+    "393ecc7380a885ad": {"kind":"literal","value":"hippocampus/window"},
+    "4cd48f3e5108bd6e": {"kind":"primitive","type":"string"},
+    "7b5cb0a57a1ec2e0": {"kind":"object","properties":[{"name":"data","type":"a9e7401917185f81","optional":false},{"name":"ignorable","type":"dacf3d5f3e4ff619","optional":true},{"name":"seq","type":"0657d3ca5ac4e7bf","optional":false},{"name":"time","type":"0657d3ca5ac4e7bf","optional":false},{"name":"type","type":"393ecc7380a885ad","optional":false}],"indices":[]},
+    "a9e7401917185f81": {"kind":"object","properties":[{"name":"digest","type":"4cd48f3e5108bd6e","optional":true},{"name":"generation","type":"0657d3ca5ac4e7bf","optional":false},{"name":"task","type":"4cd48f3e5108bd6e","optional":false},{"name":"window","type":"4cd48f3e5108bd6e","optional":false}],"indices":[]},
+    "dacf3d5f3e4ff619": {"kind":"literal","value":true}
+  }
+}

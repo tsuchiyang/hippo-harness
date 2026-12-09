@@ -1,0 +1,35 @@
+.team-sheet{box-sizing:border-box;width:min(900px,94vw);max-height:84vh;overflow:auto;padding:22px 26px;border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:14px;color:var(--fg);background:var(--card);box-shadow:var(--shadow);font:var(--text-control)/1.55 var(--font-ui)}
+.team-sheet::backdrop{background:var(--scrim)}.team-sheet header,.team-sheet nav,.team-stats,.team-edge,.team-event,.team-line{display:flex;align-items:center;gap:12px}.team-sheet header{justify-content:space-between}.team-sheet h2{margin:0;font:500 var(--text-title)/1.35 var(--font-ui)}.team-sheet h3{margin:18px 0 7px;font-size:var(--text-control);font-weight:500}
+.team-sheet nav{margin:16px 0;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent);padding-bottom:8px}.team-sheet button{color:inherit;font:inherit;cursor:pointer}.team-stats{flex-wrap:wrap;gap:12px 26px;padding:8px 0 12px}.team-stats div{display:grid}.team-stats strong{font-size:var(--text-section);font-weight:550;font-variant-numeric:tabular-nums}.team-stats span,.team-muted,.team-sheet small,.team-sheet time{color:var(--muted);font-size:var(--text-caption)}
+.team-table{display:grid}.team-row,.team-line,.team-event,.team-edge{border-bottom:1px solid color-mix(in srgb,currentColor 12%,transparent);padding:7px 2px}.team-sheet .team-row{display:grid;grid-template-columns:minmax(90px,1.3fr) minmax(75px,.8fr) minmax(100px,1fr) minmax(95px,1.6fr) minmax(55px,.65fr);gap:10px;background:none;border:0;text-align:left;align-items:baseline}.team-access-field{display:inline-grid;gap:4px;width:min(220px,94%);padding:6px 10px 7px 0}
+.team-access-field select,.team-access-field input{min-width:0;max-width:100%;padding:5px;font:inherit}
+.team-columns{display:grid;grid-template-columns:minmax(90px,1.3fr) minmax(75px,.8fr) minmax(100px,1fr) minmax(95px,1.6fr) minmax(55px,.65fr);gap:10px;padding:6px 2px;color:var(--muted);font-size:var(--text-caption);border-bottom:1px solid color-mix(in srgb,currentColor 17%,transparent)}
+.team-row:hover,.team-sheet button:focus-visible{background:var(--fill)}.team-edge b{font-weight:550}.team-edge span{font-size:var(--text-caption);color:var(--muted)}.team-event time,.team-event b,.team-line b{flex:none}.team-line span,.team-event span,.merge-sheet pre{white-space:pre-wrap;overflow-wrap:anywhere}.team-sheet section{min-width:0}.merge-sheet small{display:block;overflow-wrap:anywhere}.merge-sheet details{margin:8px 0}
+@media(max-width:650px){.team-columns{display:none}.team-sheet{padding:16px}.team-sheet .team-row{grid-template-columns:1fr 80px}.team-row span:nth-of-type(2){display:none}.team-event{align-items:baseline;gap:6px}.team-line{align-items:flex-start}.team-stats{gap:10px 18px}}
+.timeline-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.timeline-controls label,
+.timeline-controls select,
+.timeline-entry {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.timeline-entry summary time {
+  display: block;
+  color: var(--muted);
+  font-size: .85em;
+}
+.timeline-entry dl {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  gap: 4px 10px;
+  padding: 0 10px;
+}
+.timeline-entry dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

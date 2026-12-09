@@ -1,0 +1,264 @@
+/* Shared design tokens for Hippo workbench, registered tasks, and desktop launch screen.
+ * Dual-shell palette: Warm Studio Ancestral Gray (Auto) vs Industrial Slate Precision (Pro),
+ * unified by Hippo's restrained Sage accent and consistent semantic state hierarchy.
+ */
+:root {
+  color-scheme: light;
+  /* Auto Light — Warm Studio Neutral */
+  --rail: #f1efe9;
+  --bg: #f8f7f4;
+  --card: #ffffff;
+  --line: #e2dfd7;
+  --fg: #1b1b18;
+  --muted: #625f58;
+  --fill: #eae7df;
+  --selected-bg: #e2dfd6;
+  --field-border: #b8b3a8;
+  --send: #1f2220;
+  --on: #faf9f6;
+  --accent: #355e4b;
+  --sage: #3f6f59;
+  --sage-soft: #e6f0ea;
+  --sage-border: #b9d3c5;
+  --sage-ink: #274c3b;
+  --focus: #3f6f59;
+  --selection: #d4e3da;
+  --selected-ink: var(--fg);
+  --caption-bg: var(--bg);
+
+  /* Surface elevation & optical glass */
+  --glass-fill: rgb(255 255 255 / 88%);
+  --glass-edge: rgb(255 255 255 / 95%);
+  --glass-border: #d5d1c7;
+  --shadow-sm: 0 1px 2px rgb(22 20 16 / 5%);
+  --shadow: 0 2px 6px rgb(22 20 16 / 5%), 0 12px 32px rgb(22 20 16 / 7%);
+  --shadow-lg: 0 10px 30px rgb(22 20 16 / 10%), 0 24px 60px rgb(22 20 16 / 12%);
+  --hover-sheet: linear-gradient(160deg, #ffffff75, #ffffff18 55%, #ffffff30);
+  --hover-edge: #ffffffb8;
+  --hover-under-edge: #00000018;
+  --hover-shadow: 0 1px 3px #0000000c;
+  --hover-optic: inset 0 1px 1px var(--hover-edge), inset 0 -1px 1px var(--hover-under-edge), var(--hover-shadow);
+  --scrim: rgb(18 19 22 / 34%);
+
+  /* Semantic state palette */
+  --status-bg: #eae8e1;
+  --status-ink: #46443e;
+  --active-bg: #e5efe9;
+  --active-ink: #27533f;
+  --waiting-bg: #f7eedb;
+  --waiting-ink: #7a5216;
+  --attention-bg: #fae9dc;
+  --attention-ink: #8b3d1e;
+  --failed-bg: #fcebec;
+  --failed-ink: #a12932;
+  --success-bg: #e4f4ea;
+  --success-ink: #1d6b47;
+
+  /* Pro chrome tokens (default fallbacks) */
+  --pro-chrome: #e3e7ed;
+  --pro-chrome-border: #c5ccd6;
+  --pro-panel: #f5f7f9;
+  --pro-panel-head: #eaedf2;
+  --pro-rail-bg: #d7dce4;
+  --pro-status-bg: #22262d;
+  --pro-status-fg: #e6eaf0;
+  --pro-status-muted: #a1aab8;
+  --pro-accent: #336652;
+  --pro-accent-soft: rgb(51 102 82 / 14%);
+
+  /* Typography */
+  --font-ui: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --font-mono: "Cascadia Code", Consolas, "Microsoft YaHei UI", monospace;
+  --text-micro: .733333rem;
+  --text-caption: .8rem;
+  --text-control: .866667rem;
+  --text-label: .933333rem;
+  --text-body: 1rem;
+  --text-subhead: 1.066667rem;
+  --text-section: 1.2rem;
+  --text-title: 1.466667rem;
+  --text-display: 1.933333rem;
+
+  /* Spacing & geometry */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --control-radius: 9px;
+  --panel-radius: 12px;
+  --sheet-radius: 18px;
+  --control-height: 36px;
+  --row-height: 38px;
+  --field-gap: 12px;
+
+  /* Motion tokens (motion-vocab discipline) */
+  --speed: 140ms;
+  --dur-micro: 110ms;
+  --dur-fast: 160ms;
+  --dur-base: 220ms;
+  --dur-shell: 260ms;
+  --reveal-speed: 180ms;
+  --reveal-ease: cubic-bezier(.16, 1, .3, 1);
+  --ease-expo: cubic-bezier(.16, 1, .3, 1);
+  --ease-snappy: cubic-bezier(.22, 1, .36, 1);
+  --ease-spring: cubic-bezier(.18, .89, .32, 1.04);
+
+  /* Startup & subtle welcome dot motif */
+  --dot-rgb: 102 98 90;
+  --dot-alpha: .09;
+  --dot-size: 18px;
+  --dot-radius: 1px;
+  --dot-softness: .24px;
+  --dot-x: 2.5px;
+  --dot-y: -7px;
+  --dot-ink: rgb(var(--dot-rgb) / var(--dot-alpha));
+  --rail-dot-ink: transparent;
+  --dots: none;
+  --reading-dots: none;
+  --reading-dot-gain: 0;
+  --rail-dots: none;
+  --auto-welcome-dots: radial-gradient(circle, rgb(var(--dot-rgb) / .11) 1px, transparent 1.25px);
+
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  caret-color: var(--fg);
+}
+
+/* Auto Dark — Pure Neutral Graphite Studio (zero green IPS cast) */
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --rail: #121214;
+  --bg: #18181b;
+  --card: #212125;
+  --line: #2d2d33;
+  --fg: #f1f1f4;
+  --muted: #9898a2;
+  --fill: #29292e;
+  --selected-bg: #323239;
+  --field-border: #484852;
+  --send: #f0f0f3;
+  --on: #141416;
+  --accent: #a8b5c7;
+  --sage: #5ea383;
+  --sage-soft: rgb(255 255 255 / 7%);
+  --sage-border: rgb(255 255 255 / 20%);
+  --sage-ink: #d9e6df;
+  --focus: #8fa6c4;
+  --selection: #2c3849;
+  --caption-bg: var(--bg);
+
+  --glass-fill: rgb(33 33 37 / 92%);
+  --glass-edge: rgb(255 255 255 / 9%);
+  --glass-border: #3a3a42;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 28%);
+  --shadow: 0 2px 8px rgb(0 0 0 / 32%), 0 14px 36px rgb(0 0 0 / 44%);
+  --shadow-lg: 0 14px 40px rgb(0 0 0 / 52%), 0 28px 68px rgb(0 0 0 / 60%);
+  --hover-sheet: linear-gradient(160deg, #ffffff12, #ffffff04 55%, #ffffff08);
+  --hover-edge: #ffffff20;
+  --hover-under-edge: #00000048;
+  --hover-shadow: 0 1px 3px #00000028;
+  --scrim: rgb(0 0 0 / 62%);
+
+  --dot-rgb: 205 208 218;
+  --dot-alpha: .06;
+  --auto-welcome-dots: radial-gradient(circle, rgb(var(--dot-rgb) / .07) 1px, transparent 1.25px);
+
+  --status-bg: #29292f;
+  --status-ink: #d8d8df;
+  --active-bg: #20312a;
+  --active-ink: #9bd4b7;
+  --waiting-bg: #3b301c;
+  --waiting-ink: #f0d08a;
+  --attention-bg: #402821;
+  --attention-ink: #f4bda4;
+  --failed-bg: #40222a;
+  --failed-ink: #ffb6bf;
+  --success-bg: #1c3027;
+  --success-ink: #9be0ba;
+
+  --pro-chrome: #15171b;
+  --pro-chrome-border: #262a33;
+  --pro-panel: #1b1d22;
+  --pro-panel-head: #17191e;
+  --pro-rail-bg: #111317;
+  --pro-status-bg: #111317;
+  --pro-status-fg: #dce1ea;
+  --pro-status-muted: #8b93a3;
+  --pro-accent: #6eb090;
+  --pro-accent-soft: rgb(110 176 144 / 15%);
+}
+
+/* Pro Light — Industrial Cool Slate Workbench (Adobe-inspired structural density) */
+:root[data-professional]:not([data-theme=dark]) {
+  --rail: #dde1e7;
+  --bg: #e8ebef;
+  --card: #f7f8fa;
+  --line: #c4cbd5;
+  --fg: #161a20;
+  --muted: #525b68;
+  --fill: #d4d9e1;
+  --selected-bg: #c8cfd9;
+  --field-border: #8e97a6;
+  --send: #24303c;
+  --on: #f7f9fb;
+  --accent: #2c5e4b;
+  --sage: #2c5e4b;
+  --sage-soft: #dcebe4;
+  --sage-border: #9ec4b3;
+  --sage-ink: #1e4637;
+  --focus: #2c5e4b;
+  --selection: #c5ded3;
+  --caption-bg: var(--pro-chrome);
+  --glass-fill: rgb(247 248 250 / 94%);
+  --glass-border: #bcc3ce;
+  --shadow: 0 1px 3px rgb(16 24 36 / 8%), 0 6px 18px rgb(16 24 36 / 8%);
+  --control-radius: 5px;
+  --panel-radius: 6px;
+  --sheet-radius: 6px;
+  --control-height: 30px;
+  --row-height: 30px;
+  --field-gap: 8px;
+}
+
+/* Pro Dark — Industrial Graphite Precision Workbench (Adobe Dark Suite heritage) */
+:root[data-professional][data-theme=dark] {
+  --rail: #1a1c21;
+  --bg: #14161a;
+  --card: #1f2228;
+  --line: #2e323b;
+  --fg: #eaedf2;
+  --muted: #9098a8;
+  --fill: #282c34;
+  --selected-bg: #303540;
+  --field-border: #555c6b;
+  --send: #dde3ec;
+  --on: #14161a;
+  --accent: #6eb090;
+  --sage: #6eb090;
+  --sage-soft: rgb(110 176 144 / 15%);
+  --sage-border: rgb(110 176 144 / 36%);
+  --sage-ink: #a6dbbf;
+  --focus: #77bd9b;
+  --selection: #264035;
+  --caption-bg: var(--pro-chrome);
+  --glass-fill: rgb(31 34 40 / 95%);
+  --glass-border: #3a3f4b;
+  --shadow: 0 2px 6px rgb(0 0 0 / 32%), 0 8px 22px rgb(0 0 0 / 38%);
+  --control-radius: 5px;
+  --panel-radius: 6px;
+  --sheet-radius: 6px;
+  --control-height: 30px;
+  --row-height: 30px;
+  --field-gap: 8px;
+}
+
+:root[data-font-scale=large] { font-size: 17px }
+:root[data-density=compact] { --control-height: 32px; --row-height: 34px; --field-gap: 8px }
+:root[data-professional][data-density=compact] { --control-height: 28px; --row-height: 28px; --field-gap: 6px }
+@media (prefers-contrast: more) {
+  :root { --field-border: var(--fg); --line: var(--muted); --glass-border: var(--muted); --shadow: none; --auto-welcome-dots: none }
+}
